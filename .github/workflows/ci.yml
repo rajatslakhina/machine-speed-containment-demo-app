@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    name: Resolve remote package and build for iOS Simulator
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - name: Toolchain
+        run: xcodebuild -version
+      # -onlyUsePackageVersionsFromResolvedFile fails the job if the committed
+      # Package.resolved does not satisfy the project's requirement, so CI
+      # builds exactly the library version the demo was run against.
+      - name: Resolve the library from GitHub (pinned by Package.resolved)
+        run: xcodebuild -resolvePackageDependencies -project Demo.xcodeproj -scheme Demo -onlyUsePackageVersionsFromResolvedFile
+      - name: Build
+        run: xcodebuild build -project Demo.xcodeproj -scheme Demo -destination 'generic/platform=iOS Simulator' -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO

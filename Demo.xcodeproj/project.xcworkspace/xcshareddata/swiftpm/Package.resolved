@@ -1,0 +1,15 @@
+{
+  "originHash" : "8fffc24d72ebdb8cc676bdb947e51461ca21867349294473a445f35d40554036",
+  "pins" : [
+    {
+      "identity" : "machine-speed-containment-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rajatslakhina/machine-speed-containment-kit.git",
+      "state" : {
+        "revision" : "6509bbc0f8b00080e0537c5321d2e62f021b2f5b",
+        "version" : "2.6.2"
+      }
+    }
+  ],
+  "version" : 3
+}

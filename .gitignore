@@ -1,0 +1,7 @@
+.DS_Store
+/build
+xcuserdata/
+DerivedData/
+*.xcuserstate
+# Package.resolved is committed on purpose: it records the exact library
+# version this demo was built and run against.
