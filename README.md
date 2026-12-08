@@ -64,7 +64,12 @@ To open straight into one scenario, add a launch argument in the scheme: `-demo 
 
 ## Verification
 
-VERIFICATION_PLACEHOLDER
+What was actually run, and what it showed:
+
+- **Local build (Xcode 27.2, Swift 6.4.2, Apple silicon Mac):** `xcodebuild -resolvePackageDependencies` checked out **MachineSpeedContainment 2.6.2** from GitHub (the version in the committed `Package.resolved`); building the `Demo` scheme for a Simulator succeeded with 0 compiler warnings (the app target treats warnings as errors). The only tool notice is `appintentsmetadataprocessor` saying it skipped metadata extraction because the app does not use App Intents.
+- **Simulator:** a freshly created, dedicated iPhone 17 Simulator on iOS 27.2. The app was installed and launched in each of the ten `-demo` modes (`none`, `drill`, `naive`, `approval`, `contained`, `restricted`, `burst`, `release`, `approve`, `deny`); 6 s after each launch it was still running, and a screenshot was taken. The five screenshots above come from that run. The flow modes showed: burst "5 accepted, 10 refused by the edge, 5 not sent", ending **Contained**; release ending **Normal** with a new session; Approve running the forward; Deny blocking it. The Simulator was deleted afterwards.
+- **CI** ([Actions](https://github.com/rajatslakhina/machine-speed-containment-demo-app/actions)): on GitHub's `macos-26` runner (Xcode 26.6), the workflow resolves the package with `-onlyUsePackageVersionsFromResolvedFile` and builds for `generic/platform=iOS Simulator`. Run 48095856694 on commit 09d9ff4 was green (its first attempt was cancelled by GitHub for macOS runner capacity and re-run); its log shows `MachineSpeedContainment … @ 2.6.2` and `** BUILD SUCCEEDED **`.
+- **Not done:** no physical iPhone, no UI tests, no button tapped by hand (see Honest limits).
 
 ## License
 
